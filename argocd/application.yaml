@@ -1,0 +1,19 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: checkout-prod-eu
+  namespace: argocd
+spec:
+  project: checkout
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: checkout
+  source:
+    repoURL: oci://registry.example.com/platform/charts
+    chart: checkout-api
+    targetRevision: "1.8.2"
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+

@@ -1,0 +1,28 @@
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: checkout-fleet
+  namespace: argocd
+spec:
+  generators:
+    - list:
+        elements:
+          - cluster: prod-eu
+            server: https://prod-eu.example.com
+            region: europe-west3
+          - cluster: prod-us
+            server: https://prod-us.example.com
+            region: us-central1
+  template:
+    metadata:
+      name: "checkout-{{cluster}}"
+    spec:
+      project: checkout
+      destination:
+        server: "{{server}}"
+        namespace: checkout
+      source:
+        repoURL: oci://registry.example.com/platform/charts
+        chart: checkout-api
+        targetRevision: "1.8.2"
+

@@ -1,0 +1,11 @@
+apiVersion: kapro.io/v1alpha1
+kind: Release
+metadata:
+  name: checkout-v1-8-2
+spec:
+  version: "1.8.2"
+  pipelines:
+    - name: main
+      pipeline: checkout-argo-pattern
+  timeout: 4h
+

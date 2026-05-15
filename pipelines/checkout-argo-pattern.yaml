@@ -1,0 +1,24 @@
+apiVersion: kapro.io/v1alpha1
+kind: Pipeline
+metadata:
+  name: checkout-argo-pattern
+spec:
+  stages:
+    - name: canary
+      selector:
+        matchLabels:
+          kapro.io/tier: canary
+    - name: production
+      selector:
+        matchLabels:
+          kapro.io/tier: production
+      dependsOn:
+        - stage: canary
+          requiredSoakTime: 30m
+          strategy: all
+      gate:
+        mode: manual
+        approval:
+          required: true
+          approvers: ["sre-team"]
+
