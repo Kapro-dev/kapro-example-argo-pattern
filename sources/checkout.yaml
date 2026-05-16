@@ -1,0 +1,17 @@
+apiVersion: kapro.io/v1alpha1
+kind: PromotionSource
+metadata:
+  name: checkout
+spec:
+  backendRef: checkout
+  units:
+    - name: checkout-prod-eu
+      backendKind: ArgoApplicationSource
+      namespace: argocd
+      sourcePath: argocd/application.yaml
+      versionField: spec.source.targetRevision
+    - name: checkout-api
+      backendKind: GitJSONField
+      namespace: argocd
+      sourcePath: argocd/applicationset.yaml
+      versionField: argocd/environments/*.json:checkoutVersion

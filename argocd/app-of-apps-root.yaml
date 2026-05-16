@@ -1,0 +1,17 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: platform-root
+  namespace: argocd
+  labels:
+    kapro.io/import: "true"
+    pattern: app-of-apps
+spec:
+  project: default
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: argocd
+  source:
+    repoURL: https://github.com/Kapro-dev/kapro-example-argo-pattern.git
+    targetRevision: main
+    path: argocd

@@ -3,6 +3,12 @@ kind: Application
 metadata:
   name: checkout-prod-eu
   namespace: argocd
+  labels:
+    kapro.io/import: "true"
+    kapro.io/managed-by: kapro
+    kapro.io/authorized-source: checkout
+    service: checkout-api
+    region: europe-west3
 spec:
   project: checkout
   destination:
@@ -16,4 +22,3 @@ spec:
     automated:
       prune: true
       selfHeal: true
-

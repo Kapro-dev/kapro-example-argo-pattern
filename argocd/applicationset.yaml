@@ -3,19 +3,25 @@ kind: ApplicationSet
 metadata:
   name: checkout-fleet
   namespace: argocd
+  labels:
+    kapro.io/import: "true"
+    team: checkout
 spec:
   generators:
-    - list:
-        elements:
-          - cluster: prod-eu
-            server: https://prod-eu.example.com
-            region: europe-west3
-          - cluster: prod-us
-            server: https://prod-us.example.com
-            region: us-central1
+    - git:
+        repoURL: https://github.com/Kapro-dev/kapro-example-argo-pattern.git
+        revision: main
+        files:
+          - path: argocd/environments/*.json
   template:
     metadata:
       name: "checkout-{{cluster}}"
+      labels:
+        kapro.io/import: "true"
+        kapro.io/managed-by: kapro
+        kapro.io/authorized-source: checkout
+        service: checkout-api
+        region: "{{region}}"
     spec:
       project: checkout
       destination:
@@ -24,5 +30,4 @@ spec:
       source:
         repoURL: oci://registry.example.com/platform/charts
         chart: checkout-api
-        targetRevision: "1.8.2"
-
+        targetRevision: "{{checkoutVersion}}"
